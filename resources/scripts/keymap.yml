@@ -29,13 +29,22 @@ modmap:
         - Apple Inc. Magic Keyboard
     remap:
       LEFTMETA: LEFTALT
-      LEFTALT: LEFTMETA
+      LEFTALT:
+        skip_key_event: true
+        press: { press: LEFTMETA }
+        release:
+          - { release: LEFTMETA }
+          - { set_mode: default }
+      RIGHTMETA: &reset_mode
+        release: { set_mode: default }
 
   - name: Apple Keyboard
     device:
       only: *apple_keyboard
     remap:
       RIGHTALT: *capslock
+      LEFTMETA: *reset_mode
+      RIGHTMETA: *reset_mode
 
 # Workround for wayland apps
 # keypress_delay_ms: 20
@@ -173,6 +182,21 @@ keymap:
       Super-backspace: [Shift-home, C-backspace, { set_mark: false }]
       M-left: C-left
       M-right: C-right
+
+  - name: Enter App Switcher
+    mode: default
+    exact_match: true
+    remap:
+      Super-tab: [Super-tab, { set_mode: app_switcher }]
+      Super-shift-tab:
+        [Super-shift-tab, { set_mode: app_switcher }]
+
+  - name: App Switcher
+    mode: app_switcher
+    exact_match: true
+    remap:
+      Super-grave: Super-shift-tab
+      Super-esc: [esc, { set_mode: default }]
 
   - name: System
     exact_match: true
