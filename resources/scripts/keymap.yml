@@ -14,25 +14,28 @@ shared:
     - kitty.kitty
 
 modmap:
-  - name: all keyboard
+  - name: Global
     remap:
-      # Swap Capslock with right Ctrl
       CAPSLOCK: LEFTCTRL
-      RIGHTCTRL: CAPSLOCK
+      RIGHTCTRL: &capslock
+        held: CAPSLOCK
+        alone: []
+        alone_timeout_millis: 300
+        interruptable: false
 
-  - name: except mac keyboard
+  - name: Non-Apple Keyboard
+    device:
+      not: &apple_keyboard
+        - Apple Inc. Magic Keyboard
     remap:
-      # Swap left Super with left Alt
       LEFTMETA: LEFTALT
       LEFTALT: LEFTMETA
-    device:
-      not: ['Apple Inc. Magic Keyboard']
 
-  - name: mac keyboard
-    remap:
-      RIGHTALT: CAPSLOCK
+  - name: Apple Keyboard
     device:
-      only: ['Apple Inc. Magic Keyboard']
+      only: *apple_keyboard
+    remap:
+      RIGHTALT: *capslock
 
 # Workround for wayland apps
 # keypress_delay_ms: 20
